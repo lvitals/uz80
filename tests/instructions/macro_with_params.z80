@@ -1,0 +1,7 @@
+org 0x100
+ADD_VAL macro val
+	add a, val
+endm
+	ld a, 0x05
+	ADD_VAL 0x03
+	nop

@@ -1,0 +1,6 @@
+org 0x100
+	ld hl, 0x2000
+	defb 0x05
+	org 0x2000
+	dec (hl)
+	nop

@@ -1,0 +1,6 @@
+org 0x100
+MY_MACRO macro
+	ld a, 0x11
+endm
+MY_MACRO
+	nop

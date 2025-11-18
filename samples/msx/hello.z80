@@ -1,0 +1,38 @@
+; hello.z80 - MSX Hello World for BASIC and DOS
+
+    org 0x0100      ; Standard start address for MSX-DOS .COM programs
+
+; --- Main entry point for MSX-DOS (.COM program) ---
+; This will be executed when 'hello.com' is run from MSX-DOS
+START:
+    call HELLO_DOS_ROUTINE
+    jp 0x0000       ; Return to DOS (warm boot)
+
+; --- MSX-DOS Print Routine ---
+HELLO_DOS_ROUTINE:
+    ld de, MSG_DOS
+    ld c, 9         ; BDOS function 9 (Print String)
+    call 0x0005     ; Call BDOS
+    ret
+
+; --- MSX-BASIC Print Routine ---
+; This routine can be called from MSX-BASIC using CALL <address_of_HELLO_BASIC_ROUTINE>
+; For example, if this code is loaded at 0x8000, and HELLO_BASIC_ROUTINE is at 0x8020,
+; then from BASIC: CALL &H8020
+HELLO_BASIC_ROUTINE:
+    ld hl, MSG_BASIC
+LOOP_BASIC:
+    ld a, (hl)
+    or a            ; Check for null terminator
+    ret z           ; Return if null
+    call 0x00A2     ; CHPUT (MSX BIOS routine to print character in A)
+    inc hl
+    jr LOOP_BASIC
+
+; --- Data Section ---
+MSG_DOS:
+    defb "Hello from MSX-DOS!", 0x0D, 0x0A, 0x24   ; Dollar-terminated, with CR/LF
+MSG_BASIC:
+    defb "Hello from MSX-BASIC!", 0x0D, 0x0A, 0x00 ; Null-terminated, with CR/LF
+
+    end

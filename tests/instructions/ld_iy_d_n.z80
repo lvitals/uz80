@@ -1,0 +1,3 @@
+org 0x100
+	ld (iy-5), 0xBB
+	nop

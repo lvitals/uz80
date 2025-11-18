@@ -1,0 +1,5 @@
+org 0x100
+	ld a, 0xFF
+	ld d, 0xF0
+	and d
+	nop

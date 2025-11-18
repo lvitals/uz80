@@ -1,0 +1,6 @@
+org 0x100
+	ld sp, 0xFFFE
+	ld ix, 0x1234
+	push ix
+	pop iy
+	nop

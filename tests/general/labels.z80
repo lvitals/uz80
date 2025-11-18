@@ -1,0 +1,6 @@
+org 0x200
+    jp my_label
+    nop
+    nop
+my_label:
+    ld a, 0x10

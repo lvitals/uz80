@@ -1,0 +1,21 @@
+; msx/hello_basic.z80 - MSX-BASIC Callable Hello World
+
+    org 0x8000      ; Typical load address for BASIC callable routines
+
+; --- Entry point for MSX-BASIC CALL ---
+; To run from BASIC: BLOAD "HELLO.BIN",S,8000H : CALL 8000H
+START_BASIC:
+    ld hl, MSG_BASIC
+LOOP_BASIC:
+    ld a, (hl)
+    or a            ; Check for null terminator
+    ret z           ; Return if null
+    call 0x00A2     ; CHPUT (MSX BIOS routine to print character in A)
+    inc hl
+    jr LOOP_BASIC
+
+; --- Data Section ---
+MSG_BASIC:
+    defb "Hello from MSX-BASIC!", 0x0D, 0x0A, 0x00 ; Null-terminated, with CR/LF
+
+    end

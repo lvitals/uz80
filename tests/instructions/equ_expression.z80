@@ -1,0 +1,4 @@
+org 0x100
+MY_VAR equ 0x10 + 5
+	ld a, MY_VAR
+	nop

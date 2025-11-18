@@ -1,0 +1,50 @@
+; msx_rom_hello.z80 - MSX ROM "Hello World" Example
+
+    org 0x4000      ; Start of the 16KB ROM area
+
+; --- MSX ROM Header (Standard 16KB Plain ROM, often recognized by emulators) ---
+    db  0x41, 0x42        ; "AB" - Common signature for plain ROMs
+    dw  START_PROGRAM     ; Start address of the program
+    dw  0                 ; Call address (usually 0 for plain ROMs)
+    dw  0                 ; Basic text (usually 0 for plain ROMs)
+    dw  0                 ; Basic data (usually 0 for plain ROMs)
+    defs 16, 0            ; Reserved bytes (fill up to 0x401F)
+
+; --- Program Start ---
+START_PROGRAM:
+    ; 1. Initialize VDP to text mode (Mode 0, 40 columns)
+    ;    CHGMOD (0x0062) - A=mode, B=color_table, C=screen_active
+    ld a, 0         ; Screen mode 0 (text 40x24)
+    ld b, 0         ; Color table 0 (default)
+    ld c, 0         ; Screen active 0 (active)
+    call 0x0062     ; Call CHGMOD BIOS routine
+
+    ; 2. Clear screen
+    ;    CLS (0x00C3)
+    call 0x00C3     ; Call CLS BIOS routine
+
+    ; 3. Print "Hello World" string
+    ld hl, HELLO_MSG
+PRINT_LOOP:
+    ld a, (hl)
+    or a            ; Check for null terminator (A=0?)
+    jp z, END_PROGRAM ; If null, jump to end
+    call 0x00A2     ; CHPUT (MSX BIOS routine to print character in A)
+    inc hl
+    jp PRINT_LOOP
+
+; --- End of Program ---
+END_PROGRAM:
+    jp $            ; Infinite loop to prevent crashing (or return to BIOS if appropriate)
+
+; --- Data Section ---
+HELLO_MSG:
+    defb "Hello World from MSX ROM!", 0x0D, 0x0A, 0x00 ; Null-terminated, with CR/LF
+
+; --- ROM Padding ---
+; Fill the rest of the 16KB ROM (from current address up to 0x7FFF) with 0xFF
+; The ROM size is 0x7FFF - 0x4000 + 1 = 0x4000 bytes (16KB)
+    org 0x7FFF      ; Set current address to the last byte of the ROM
+    defb 0xFF       ; Place a byte there to ensure the size
+
+    end

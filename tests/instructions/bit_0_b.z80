@@ -1,0 +1,4 @@
+org 0x100
+	ld b, 0x01
+	bit 0, b
+	nop

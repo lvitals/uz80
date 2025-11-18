@@ -1,0 +1,8 @@
+org 0x100
+MY_FLAG equ 1
+if MY_FLAG
+	ld a, 0x01
+else
+	ld a, 0x00
+endif
+	nop

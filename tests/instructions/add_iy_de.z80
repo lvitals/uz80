@@ -1,0 +1,5 @@
+org 0x100
+	ld iy, 0x1000
+	ld de, 0x0010
+	add iy, de
+	nop

@@ -1,0 +1,8 @@
+org 0x100
+	ld hl, 0x1000
+	ld de, 0x2000
+	ld bc, 1
+	defb 0xAA
+	org 0x1000
+	ldd
+	nop

@@ -1,0 +1,3 @@
+org 0x100
+	ld h, 0x9A
+	nop

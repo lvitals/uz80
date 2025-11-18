@@ -1,0 +1,9 @@
+org 0x100
+LOOP_MACRO macro
+LOCAL_LABEL\?:
+	dec b
+	jr nz, LOCAL_LABEL\? 
+endm
+	ld b, 0x05
+LOOP_MACRO
+	nop

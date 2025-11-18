@@ -1,0 +1,3 @@
+org 0x100
+	jp nz, 0x1234
+	nop

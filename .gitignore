@@ -1,0 +1,4 @@
+# Ignore generated binary files
+*.bin
+*.o
+uz80

@@ -1,0 +1,16 @@
+; msx/hello_dos.z80 - MSX-DOS Hello World
+
+    org 0x0100      ; Standard start address for MSX-DOS .COM programs
+
+; --- Main entry point for MSX-DOS (.COM program) ---
+START:
+    ld de, MSG_DOS
+    ld c, 9         ; BDOS function 9 (Print String)
+    call 0x0005     ; Call BDOS
+    jp 0x0000       ; Return to DOS (warm boot)
+
+; --- Data Section ---
+MSG_DOS:
+    defb "Hello from MSX-DOS!", 0x0D, 0x0A, 0x24   ; Dollar-terminated, with CR/LF
+
+    end

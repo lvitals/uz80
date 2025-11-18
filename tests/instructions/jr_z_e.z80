@@ -1,0 +1,4 @@
+org 0x100
+	jr z, target
+target:
+	nop

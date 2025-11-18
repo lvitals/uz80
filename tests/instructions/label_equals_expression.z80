@@ -1,0 +1,4 @@
+org 0x100
+MY_VAR = 0x20 - 2
+	ld a, MY_VAR
+	nop

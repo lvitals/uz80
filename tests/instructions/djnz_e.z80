@@ -1,0 +1,5 @@
+org 0x100
+	ld b, 0x02
+	djnz target
+target:
+	nop

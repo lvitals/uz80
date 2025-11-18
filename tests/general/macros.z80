@@ -1,0 +1,9 @@
+org 0x300
+
+my_macro macro value
+    ld a, value
+    inc a
+endm
+
+    my_macro 0x12
+    my_macro 0x34

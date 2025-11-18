@@ -1,0 +1,3 @@
+org 0x100
+	ld sp, 0xDEF0
+	nop

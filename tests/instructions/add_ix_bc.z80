@@ -1,0 +1,5 @@
+org 0x100
+	ld ix, 0x1000
+	ld bc, 0x0010
+	add ix, bc
+	nop
